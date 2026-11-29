@@ -1,0 +1,118 @@
+enabled: true
+
+resourcepack:
+  enabled: true
+  file: 'resourcepack.zip'
+  url: ''
+  host: ''
+  bind: '0.0.0.0'
+  port: 8164
+  required: false
+  send_on_join: true
+  send_delay_ticks: 20
+  prompt: '&fДля красивого аукциона нужен ресурспак &#FF3B3BMuteStudio'
+  space_font: 'minecraft:auction_space'
+  space_zero: 'D0000'
+
+sorting:
+  - newest
+  - cheaper
+  - oldest
+  - expensive
+
+prices:
+  enabled: true
+  max: 10kk
+  by_tag:
+    'dirt': 100
+    '*_sword': 40kk
+  min: 10
+  min_by_tag: {}
+
+illegal_items: []
+
+market:
+  enabled: true
+  min_samples: 5
+  too_cheap_factor: 0.3
+  too_expensive_factor: 4.0
+  suspicious_factor: 3.0
+  confirm_seconds: 30
+  by_item:
+    'shulker_box':
+      suspicious_price: 5kk
+    '*_shulker_box':
+      suspicious_price: 5kk
+    'experience_bottle':
+      suspicious_price: 200k
+      too_expensive_factor: 6.0
+
+post_join_use_delay:
+  enable: true
+  delay: 10s
+
+commands:
+  ah_menu: 'muteauction:home'
+  disabled_commands: []
+  commands_renamer:
+    sell: sell
+    search: search
+
+menus:
+  rent: 'muteauction:rent'
+  vault: 'muteauction:vault'
+  confirm: 'muteauction:confirm'
+  suspicious_price: 'muteauction:suspicious_price'
+  container_view: 'muteauction:container_view'
+  bundle_view: 'muteauction:bundle_view'
+  sell_gui: 'muteauction:sell_gui'
+
+ah_search_max_price_perm: 'muteauction.search.price'
+resell_cooldown: '1m'
+selling_duration: '1d'
+dsell_protection: '10s'
+vault_expire: '0'
+
+slots:
+  default: 3
+  select_max:
+    - 6 muteauction.slots.6
+    - 7 muteauction.slots.7
+    - 8 muteauction.slots.8
+    - 9 muteauction.slots.9
+    - 10 muteauction.slots.10
+    - 11 muteauction.slots.11
+    - 12 muteauction.slots.12
+    - 13 muteauction.slots.13
+    - 14 muteauction.slots.14
+    - 15 muteauction.slots.15
+    - 10 muteauction.rent.premium
+  add_slots:
+    - 1 muteauction.add1
+    - 2 muteauction.add2
+    - 3 muteauction.add3
+    - 4 muteauction.add4
+    - 1 auc.boost.rent1
+    - 3 auc.boost.rent3
+    - 5 auc.boost.rent5
+    - 10 auc.boost.rent10
+    - 20 auc.boost.rent20
+
+$barrier: &auto_removal
+  material: red_dye
+  tick_speed: 25
+visual:
+  inv_is_full:
+    <<: *auto_removal
+    name: '&cВаш инвентарь полон!'
+  not_owner_lot:
+    <<: *auto_removal
+    name: '&cВы не владелец этого товара'
+  added_to_vault:
+    <<: *auto_removal
+    material: yellow_dye
+    name: '&eПредмет перемещен в хранилище!'
+  insufficient_balance:
+    <<: *auto_removal
+    material: red_dye
+    name: '&cУ Вас не хватает монет!'

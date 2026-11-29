@@ -1,0 +1,60 @@
+id: muteauction:container_view
+provider: muteauction:container_view
+title: "<font:minecraft:auction><#FF2020>0X<white>1{container_glyph}2z4<font:minecraft:title>Подтверждение покупки</font></font>"
+type: chest
+size: 36
+
+container_glyphs:
+  default: 'b'
+  shulker_box: 'b'
+  black_shulker_box: 'c'
+  blue_shulker_box: 'd'
+  brown_shulker_box: 'e'
+  cyan_shulker_box: 'f'
+  gray_shulker_box: 'g'
+  green_shulker_box: 'h'
+  light_blue_shulker_box: 'i'
+  light_gray_shulker_box: 'j'
+  lime_shulker_box: 'k'
+  magenta_shulker_box: 'l'
+  orange_shulker_box: 'm'
+  pink_shulker_box: 'n'
+  purple_shulker_box: 'o'
+  red_shulker_box: 'p'
+  white_shulker_box: 'q'
+  yellow_shulker_box: 'r'
+
+items:
+  a:
+    slot: 32
+    name: "<#00FF00>[Кyпить]"
+    lore:
+      - ""
+      - "<#FF0000>$<#FFFFE6> Ценa:<#FFFF00> $<#FFFF00>{price}"
+      - "<#FF0000>⭐<#FFFFE6> Продавец: <#FF6600>{seller_name}"
+      - ""
+    all_flags: true
+    material: paper
+    model_data: {floats: 57.0, flags: [], colors: [], strings: []}
+    on_click:
+      - back_or_close: ''
+      - buy_lot: ''
+  b:
+    slot: 30
+    name: "<#FF0066>[Вернуться]"
+    lore:
+      - "<#FFFFE6>Отказаться от покупки"
+      - "<#FFFFE6>и вернуться в меню"
+    all_flags: true
+    material: paper
+    model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - back_or_close: ''
+  c:
+    slot: 27,28,29,31,33,34,35
+    name: ""
+    all_flags: true
+    hide_tooltip: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}

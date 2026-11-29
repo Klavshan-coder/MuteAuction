@@ -1,0 +1,186 @@
+id: muteauction:rent
+provider: default
+type: chest
+size: 54
+title: "<font:minecraft:auction><#FF2020>0A1А<white>1G2z2s</font>"
+
+default:
+  slot: &slot
+    args:
+      eco_price: '350000'
+      eco_price_commas: '350,000'
+      pp_price_commas: '490'
+      pp_price: 490
+      eco_limit: 6
+      pp_limit: 12
+      perm: 'auc.boost.rent{slot_count}'
+      squid_only: false
+      slot_word: 'слот'
+      expiri_ceil_hours: '{math:ceil(%muteauction_lp_ttl_{perm}% / 3600000)}'
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    name: "<#FF6600>[☃]<#FFFFE6> Аренда:<#FFFF00> {slot_count} {slot_word}<#8C8C8C>/<#FF6600>1 час"
+    tick_speed: 20
+    on_tick: '[update]'
+    base_lore: &base_lore
+      - " <#FF6600>➥ Нажмите<#FFFFE6>, чтобы выбрать валюту"
+      - "<st><#FF0000>                                            "
+      - "<#FF0000> $<#FFFFE6> Цена: <#FF6600>{pp_price_commas} ТК<#FFFFE6> | <#FF6600>$<#FF6600>{eco_price_commas}"
+      - "<#FF0000> ⛁<#FFFFE6> Баланс: <#FF6600>%playerpoints_points% ТК<#FFFFE6> | <#FF6600>$%vault_eco_balance_commas%"
+      - "<st><#FF0000>                                            "
+    oneOf:
+      - on_view:
+          - '{squid_only}'
+          - '!has auc.boost.squid'
+        lore:
+          - *base_lore
+          - " "
+          - " <#FFFF00>⚠<#FFFFE6> Доступно от:<#FFFF00> Сквид"
+      - on_view: '{expiri_ceil_hours} > 0'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ''
+          - "<#FFFF00>⚠<#FFFFE6> Аренда уже<#00FF00> Активна<#FFFFE6>!"
+          - "<#FF6600>⌛<#FFFFE6> Истечет через:<#FFFF00> %muteauction_ms_format_%muteauction_lp_ttl_{perm}%%"
+      - lore: *base_lore
+
+items:
+  d:
+    slot: 19,20
+    args: &args
+      eco_price: '350000'
+      eco_price_commas: '350,000'
+      pp_price_commas: '490'
+      pp_price: 490
+      eco_limit: 6
+      pp_limit: 12
+      slot_count: 1
+      slot_word: 'слот'
+      squid_only: false
+    <<+: *slot
+    on_click:
+      - open:
+          menu: muteauction:rent_select_currency
+          <<+: *args
+  b:
+    slot: 11,12,13
+    args: &args
+      eco_price: '1000000'
+      eco_price_commas: '1,000,000'
+      pp_price_commas: '790'
+      pp_price: 790
+      eco_limit: 6
+      pp_limit: 12
+      slot_count: 3
+      slot_word: 'слота'
+      squid_only: false
+    <<+: *slot
+    on_click:
+      - open:
+          menu: muteauction:rent_select_currency
+          <<+: *args
+  f:
+    slot: 28,29,37,38
+    args: &args
+      eco_price: '1500000'
+      eco_price_commas: '1,500,000'
+      pp_price_commas: '970'
+      pp_price: 970
+      eco_limit: 6
+      pp_limit: 12
+      slot_count: 5
+      slot_word: 'слотов'
+      squid_only: false
+    <<+: *slot
+    on_click:
+      - open:
+          menu: muteauction:rent_select_currency
+          <<+: *args
+  e:
+    slot: 21,22,30,31,39,40
+    args: &args
+      eco_price: '2500000'
+      eco_price_commas: '2,500,000'
+      pp_price_commas: '1,490'
+      pp_price: 1490
+      eco_limit: 6
+      pp_limit: 12
+      slot_count: 10
+      slot_word: 'слотов'
+      squid_only: true
+    <<+: *slot
+    on_click:
+      - open:
+          menu: muteauction:rent_select_currency
+          <<+: *args
+  c:
+    slot: 14,15,16,23,24,25,32,33,34,41,42,43
+    name: "<#FF6600>[☃]<#FFFFE6> Аренда:<#FFFF00> 20 слотов<#8C8C8C>/<#FF6600>1 час"
+    base_lore: &base_lore
+      - "<st><#FF0000>                         "
+      - "<#00FF00> $<#FFFFE6> Цена: <#00FF00>2,490 ТК"
+      - "<#009900> ⛁<#FFFFE6> Баланс: <#009900>%playerpoints_points% ТК"
+      - "<st><#FF0000>                         "
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    tick_speed: 20
+    on_tick: '[update]'
+    args:
+      expiri_ceil_hours: '{math:ceil(%muteauction_lp_ttl_auc.boost.rent20% / 3600000)}'
+    oneOf:
+      - on_view: '{expiri_ceil_hours} >= 12'
+        enchanted: true
+        lore:
+          - *base_lore
+          - ""
+          - "<#FFFF00>⚠<#FFFFE6> Аренда уже<#00FF00> Активна<#FFFFE6>!"
+          - "<#FF6600>⌛<#FFFFE6> Истечет через:<#FFFF00> %muteauction_ms_format_%muteauction_lp_ttl_auc.boost.rent20%%"
+        on_click:
+          - '<#FFFF00>[⚠] Упс!<#FFFFE6> Достигнут лимит аренды:<#FFFF00> 12<#8C8C8C>/<#FF6600>12 час.'
+          - sound: block.glass.place 1 1
+      - on_view: '{expiri_ceil_hours} > 0'
+        enchanted: true
+        lore: &lore
+          - *base_lore
+          - ""
+          - "<#FFFF00>⚠<#FFFFE6> Аренда уже<#00FF00> Активна<#FFFFE6>!"
+          - "<#FF6600>⌛<#FFFFE6> Истечет через:<#FFFF00> %muteauction_ms_format_%muteauction_lp_ttl_auc.boost.rent20%%"
+          - ""
+          - "<#FF6600>$<#FFFFE6> После покупки аренда"
+          - "<#FF6600>||<#FFFFE6> продлится на<#FFFF00> 1 час"
+          - "<#FF6600>||<#FFFFE6> Лимит:<#FFFF00> {expiri_ceil_hours}<#8C8C8C>/<#FF6600>12 час."
+        on_click:
+          - open:
+              menu: muteauction:rent_confirm
+              slot_count: '20'
+              slot_word: 'слотов'
+              lore: *lore
+              perm: 'auc.boost.rent20'
+              balance_perm: 'playerpoints_points'
+              take_balance_command: 'p take %player_name% 2490'
+              price: '2490'
+              is_pp: true
+      - lore: &lore
+          - *base_lore
+          - ""
+          - " <#FF6600>➥ Нажмите<#FFFFE6>, чтобы арендовать"
+        on_click:
+          - open:
+              menu: muteauction:rent_confirm
+              slot_count: '20'
+              slot_word: 'слотов'
+              lore: *base_lore
+              perm: 'auc.boost.rent20'
+              balance_perm: 'playerpoints_points'
+              take_balance_command: 'p take %player_name% 2490'
+              price: '2490'
+              is_pp: true
+  a:
+    slot: 8
+    name: "<#FF0000>[⟲]<#FF6600> Вернуться..."
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - '[chat] /ah'

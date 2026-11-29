@@ -1,0 +1,124 @@
+$lang: ru_RU
+
+sell_success:
+  - '<#FF3B3B>[☃]<#FFFFFF> Предмет <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> выставлен на продажу за <#FF8A8A>${price}<#FFFFFF>!'
+  - sound: block.note_block.pling 1 1
+sell_req_item:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы не можете продать<#FF8A8A> Воздух<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+sell_req_price:
+  - '<#FF3B3B>[☃]<#FFFFFF> Укажите цену продажи!'
+  - sound: block.note_block.basedrum 1 1
+sell_qa_moved_to_vault: '<#FF3B3B>[☃]<#FFFFFF> Некоторые предметы перемещены в хранилище!'
+sell_gui:
+  - '<#FF3B3B>[☃]<#FFFFFF> На продажу выставлено предметов: <#FF8A8A>{count}<#FFFFFF> по <#FF8A8A>${price}<#FFFFFF>!'
+  - sound: block.note_block.pling 1 1
+illegal_item:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Этот предмет нельзя выставить на Аукцион!'
+  - sound: block.note_block.basedrum 1 1
+minimum_price:
+  - '<#FF3B3B>[☃]<#FFFFFF> Минимальная цена на <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> в текущий момент <#FF8A8A>${min}<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+minimum_price_default:
+  - '<#FF3B3B>[☃]<#FFFFFF> Минимальная цена на этот товар<#FF8A8A> ${min}<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+maximum_price:
+  - '<#FF3B3B>[☃]<#FFFFFF> Максимальная цена на <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> в текущий момент <#FF8A8A>${max}<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+maximum_price_default:
+  - '<#FF3B3B>[☃]<#FFFFFF> Максимальная цена на этот товар<#FF8A8A> ${max}<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+lots_add_error_bad_count:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Не удалось выставить предмет на Аукцион: неверное количество!'
+  - sound: block.note_block.basedrum 1 1
+lots_add_error:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Не удалось выставить предмет на Аукцион!'
+  - sound: block.note_block.basedrum 1 1
+empty_container_no_name_search:
+  - '<#FF3B3B>[✘] <#FF8A8A>Внимание! <#FFFFFF>Данный предмет не будет видно в поиске по имени, т.к он пустой!'
+  - sound: block.note_block.basedrum 1 1
+search_not_found:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Такого предмета <#FF8A8A>Не существует<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+auction_is_disabled:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Аукцион временно недоступен!'
+  - sound: block.note_block.basedrum 1 1
+outdated_lot:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Этот товар не актуален!'
+  - sound: block.note_block.basedrum 1 1
+lot_protected:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Этот товар ещё под защитой продавца!'
+  - sound: block.note_block.basedrum 1 1
+slots_limited:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы достигли максимума по слотам! Арендовать ещё:<#FF3B3B> /ah rent'
+  - sound: block.note_block.basedrum 1 1
+sell_too_cheap:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы пытаетесь выставить <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> слишком дешево! Введите команду продажи ещё раз, чтобы подтвердить!'
+  - sound: block.note_block.basedrum 1 1
+sell_too_expensive:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы пытаетесь выставить <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> слишком дорого! Введите команду продажи ещё раз, чтобы подтвердить!'
+  - sound: block.note_block.basedrum 1 1
+insufficient_balance:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> У Вас не хватает <#FF8A8A>Монет<#FFFFFF>!'
+  - sound: block.note_block.basedrum 1 1
+  - visual: 'insufficient_balance'
+not_owner_lot:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Вы не владелец этого товара!'
+  - sound: block.note_block.basedrum 1 1
+  - visual: 'not_owner_lot'
+item_taken:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы убрали предмет с продажи!'
+  - sound: entity.egg.throw 1 1
+err_full_inv_added_to_vault:
+  - '<#FF3B3B>[☃]<#FFFFFF> Инвентарь полон! Предмет перенесен в <#FF8A8A>Хранилище<#FFFFFF>!'
+  - visual: 'added_to_vault'
+vault_take_inv_is_full:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> Ваш инвентарь полон!'
+  - sound: block.note_block.basedrum 1 1
+  - visual: 'inv_is_full'
+vault_take_but_dropped: '<#FF3B3B>[☃]<#FFFFFF> Не все предметы поместились в инвентарь! Часть упала на пол!'
+
+buy_success:
+  - '<#FF3B3B>[☃]<#FFFFFF> Вы успешно купили <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> за <#FF8A8A>${price}<#FFFFFF>!'
+  - sound: entity.villager.trade 1 1
+
+on_sell_lot:
+  - '<#FF3B3B>[☃]<#FFFFFF> У Вас купили <#FF3B3B>{item_type}{count_suffix}<#FFFFFF> за <#FF8A8A>${price}<#FFFFFF> на <#FF8A8A>/ah'
+  - sound: entity.villager.trade 1 1
+
+has_no_items_resell:
+  - '<#FF3B3B>[☃]<#FFFFFF> В хранилище отсутствуют предметы для перевыставления.'
+  - sound: block.note_block.basedrum 1 1
+resell_failed:
+  - '<#FF3B3B>[☃]<#FFFFFF> Перевыставлять предметы можно раз в минуту! Подождите <#FF8A8A>{time} сек.'
+  - sound: block.note_block.basedrum 1 1
+resell_success:
+  - '<#3BFF7A>[✔] <#FFFFFF>Предметы успешно перевыставлены!'
+  - sound: entity.enderman.teleport 1 1
+
+ah_help: |
+  <#FF3B3B>[☃]<#FFFFFF> Помощь по Аукционам:
+  <#FF3B3B>/ah <#FFFFFF>- Открыть меню Аукциона
+  <#FF3B3B>/ah sell Сумма <#FFFFFF>- Выставить товар
+  <#FF3B3B>/ah dsell Сумма <#FFFFFF>- Выставить товар под защитой 10 сек
+  <#FF3B3B>/ah sellgui Сумма <#FFFFFF>- Продать несколько предметов по введенной цене
+  <#FF3B3B>/ah search Предмет<#FFFFFF> - Поиск предмета
+  <#FF3B3B>/ah search Предмет <#FF8A8A>МаксЦена<#FFFFFF> - Поиск предмета (Для привилегий)
+  <#FF3B3B>/ah ssearch Предмет <#FF8A8A>ЦенаЗаЕдТовара<#FFFFFF> - Поиск предмета (Для привилегий)
+  <#FF3B3B>/ah rent<#FFFFFF> - Аренда слотов
+  <#FF3B3B>/ah НИК <#FFFFFF>- Посмотреть товары игрока
+
+post_join_use_delay:
+  - '<#FF3B3B>[☃]<#FFFFFF> После входа на режим необходимо немного подождать перед использованием аукциона. Подождите <#FF8A8A>{time} сек.'
+  - sound: block.note_block.basedrum 1 1
+
+search_require_hand: "<#FF3B3B>[✘] Ошибка!<#FFFFFF> Возьмите предмет в <#FF8A8A>Руку<#FFFFFF>, чтобы найти похожие!"
+
+no_permission:
+  - '<#FF3B3B>[✘] Ошибка!<#FFFFFF> У Вас нет прав на это!'
+  - sound: block.note_block.basedrum 1 1
+only_players: '<#FF3B3B>[✘]<#FFFFFF> Команда доступна только игрокам.'
+reloaded: '<#3BFF7A>[✔]<#FFFFFF> MuteAuction перезагружен!'
+rp_sent: '<#3BFF7A>[✔]<#FFFFFF> Ресурспак аукциона отправлен.'
+rp_reloaded: '<#3BFF7A>[✔]<#FFFFFF> Ресурспак перезагружен: <#FF8A8A>{url}'
+rp_disabled: '<#FF3B3B>[✘]<#FFFFFF> Раздача ресурспака выключена или не настроена.'

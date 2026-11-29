@@ -1,0 +1,51 @@
+id: muteauction:sell_gui
+provider: muteauction:sell_gui
+type: chest
+size: 45
+size_glyphs: 'VWXYZ'
+title: "<font:minecraft:auction><#FF2020>0{size_glyph}<white>2z4<font:minecraft:title>Продажа: $<white>{price}</font></font>"
+
+blocked:
+  name: "<#FF0000>Слот недоступен"
+  lore:
+    - "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы арендовать"
+    - ""
+    - "<#FFFFE6>Не хватает слотов Аукциона"
+    - "<#FF6600>/ah rent<#FFFFE6> - Арендуйте слоты"
+  on_click:
+    - sound: 'ui.button.click 1 1'
+    - open: 'muteauction:rent'
+  all_flags: true
+  material: gray_dye
+
+confirm:
+  name: "<#00FF00>Подтвердить"
+  lore:
+    - "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы подтвердить"
+    - ""
+    - "<#FFFFE6>Выставит все предметы"
+    - "<#FFFFE6>из меню на Аукцион"
+  all_flags: true
+  material: paper
+  model_data: {floats: 57.0, flags: [], colors: [], strings: []}
+  on_click:
+    - do_sell: ''
+
+cancel:
+  name: "<#FF0000>Отменить"
+  lore:
+    - "<#FFFFE6>Отказаться от продажи"
+    - "<#FFFFE6>и закрыть меню"
+  all_flags: true
+  material: paper
+  model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+  on_click:
+    - sound: 'ui.button.click 1 1'
+    - close: ''
+
+filler:
+  name: ""
+  all_flags: true
+  hide_tooltip: true
+  material: paper
+  model_data: {floats: 1.0, flags: [], colors: [], strings: []}

@@ -1,0 +1,109 @@
+include: [
+  "./lots_items.yml"
+]
+id: muteauction:vault
+provider: muteauction:vault
+title: "<font:minecraft:auction><#FF2020>0A<white>2z2E{page_offset}<font:minecraft:title_6><gold>{current_page}<gray>/<gold>{max_page}"
+title_center: 88
+cursor_after_caption: 179
+
+slots: 0-44
+vault_type: 'vault_and_active'
+always_show_vault_lot: true
+
+items:
+  research:
+    slot: 45
+    name: "<#FF0000>[⟲]<#FF6600> Обновить"
+    lore: &research_lore
+      - "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы обновить"
+      - ""
+      - "<#FFFFE6>Эта кнопка позволяет"
+      - "<#FFFFE6>обновить список товаров"
+    all_flags: true
+    material: paper
+    model_data: {floats: 16.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'entity.ender_eye.launch 1 1'
+      - '[research]'
+
+  back:
+    slot: 46
+    name: "<#FF0000>[⟲]<#FF6600> Вернуться"
+    all_flags: true
+    material: paper
+    model_data: {floats: 13.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'entity.enderman.teleport 1 1'
+      - back_or_close: ''
+
+  previous_page:
+    slot: 47
+    material: paper
+    all_flags: true
+    oneOf:
+      - on_view: '{current_page} != 1'
+        model_data: {floats: 59.0, flags: [], colors: [], strings: []}
+        name: "<#FF0000>[«]<#FF6600> Предыдущая страница"
+        on_click:
+          - sound: 'entity.ender_eye.launch 1 1'
+          - previous_page: ''
+      - model_data: {floats: 20.0, flags: [], colors: [], strings: []}
+        name: "<#FF0000>[«]<#FF6600> Такой страницы нет.."
+
+  filler:
+    slot: 48,49,50
+    name: "<#FF0000>[⟲]<#FF6600> Обновить"
+    lore: *research_lore
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'entity.ender_eye.launch 1 1'
+      - '[research]'
+
+  next_page:
+    slot: 51
+    material: paper
+    all_flags: true
+    oneOf:
+      - on_view: '{has_next_page} == true'
+        model_data: {floats: 60.0, flags: [], colors: [], strings: []}
+        name: "<#FF0000>[»]<#FF6600> Следующая страница"
+        on_click:
+          - sound: 'entity.ender_eye.launch 1 1'
+          - next_page: ''
+      - model_data: {floats: 21.0, flags: [], colors: [], strings: []}
+        name: "<#FF0000>[»]<#FF6600> Такой страницы нет..."
+
+  resell:
+    slot: 52
+    name: "<#FF0000>[⟲]<#FF6600> Перевыставить предметы"
+    lore:
+      - "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы перевыставить"
+      - ""
+      - "<#FFFFE6>Автоматически выставит все"
+      - "<#FFFFE6>Ваши предметы заново в Аукцион"
+      - "<#FFFFE6>по тем же ценам"
+    all_flags: true
+    material: paper
+    model_data: {floats: 15.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - '[resell]'
+      - delay: 1 [research]
+
+  rent:
+    slot: 53
+    name: "<#FF0000>[☃]<#FF6600> Аренда слотов"
+    lore:
+      - "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы перейти"
+      - ""
+      - "<#FFFFE6>Здесь можно арендовать,"
+      - "<#FFFFE6>дополнительные слоты"
+    all_flags: true
+    material: paper
+    model_data: {floats: 58.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: 'muteauction:rent'
