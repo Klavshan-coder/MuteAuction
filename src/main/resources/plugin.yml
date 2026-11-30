@@ -1,0 +1,22 @@
+name: MuteAuction
+version: '${project.version}'
+main: mutestudio.mutestudio.MuteAuction
+api-version: '1.21'
+author: klavshan
+website: https://t.me/mutestudio
+description: Аукцион MuteStudio
+softdepend: [Vault, PlaceholderAPI, LuckPerms, PlayerPoints, Essentials, CMI]
+commands:
+  ah:
+    description: Аукцион
+    aliases: [auc, auction]
+  muteauction:
+    description: Управление MuteAuction
+    aliases: [mauction]
+permissions:
+  muteauction.admin:
+    default: op
+  muteauction.bypass.delay:
+    default: op
+  muteauction.search.price:
+    default: op
