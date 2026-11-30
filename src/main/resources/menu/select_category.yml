@@ -1,0 +1,121 @@
+id: muteauction:select_category
+provider: default
+size: 54
+title: "<font:minecraft:auction><#FF2020>0b1B<white>1C2z2F</font>"
+
+defaults:
+  button: &button
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    lore: "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы перейти"
+
+items:
+  blocks:
+    slot: 0,1,2
+    name: "<#FF0000>[❖] <#FF6600>Блоки"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'blocks'}
+  other_resources:
+    slot: 3,4,5
+    name: "<#FF0000>[❖] <#FF6600>Прочие ресурсы"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'other_resources'}
+  spawners_and_eggs:
+    slot: 6,7,8
+    name: "<#FF0000>[❖] <#FF6600>Яйца и Спавнеры"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'spawners_and_eggs'}
+  tools:
+    slot: 9,10,11
+    name: "<#FF0000>[❖] <#FF6600>Инструменты"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'tools'}
+  edible:
+    slot: 12,13,14
+    name: "<#FF0000>[❖] <#FF6600>Еда"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'edible'}
+  talismans:
+    slot: 15,16,17
+    name: "<#FF0000>[❖] <#FF6600>Талисманы"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'talismans'}
+  weapons:
+    slot: 18,19,20
+    name: "<#FF0000>[❖] <#FF6600>Оружие"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'weapons'}
+  potions:
+    slot: 21,22,23
+    name: "<#FF0000>[❖] <#FF6600>Зелья"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'potions'}
+  donat_items:
+    slot: 24,25,26
+    name: "<#FF0000>[❖] <#FF6600>Настоящие вещи"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'donat_items'}
+  armor:
+    slot: 27,28,29
+    name: "<#FF0000>[❖] <#FF6600>Снаряжение"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'armor'}
+  books:
+    slot: 30,31,32
+    name: "<#FF0000>[❖] <#FF6600>Книги"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'books'}
+  brewing:
+    slot: 33,34,35
+    name: "<#FF0000>[❖] <#FF6600>Зельеварение"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'brewing'}
+  resources:
+    slot: 36,37,38
+    name: "<#FF0000>[❖] <#FF6600>Ценные ресурсы"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'resources'}
+  any:
+    slot: 39,40,41,48,49,50
+    name: "<#FF6600>➥ Нажмите<#FFFFE6>, чтобы перейти"
+    lore: []
+    all_flags: true
+    material: paper
+    model_data: {floats: 1.0, flags: [], colors: [], strings: []}
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'any'}
+  grief:
+    slot: 42,43,44
+    name: "<#FF0000>[❖] <#FF6600>Для Грифа"
+    <<+: *button
+    on_click:
+      - sound: 'ui.button.click 1 1'
+      - open: {menu: 'muteauction:home', category: 'grief'}

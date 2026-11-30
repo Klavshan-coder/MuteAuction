@@ -1,0 +1,98 @@
+config-version: 1
+
+enabled: true
+
+join-delay: 10s
+lot-duration: 1d
+protection-time: 10s
+resell-cooldown: 1m
+vault-expire: 0
+session-timeout: 10m
+
+sorting:
+  - newest
+  - cheaper
+  - oldest
+  - expensive
+
+slots:
+  default: 3
+  limits:
+    - 6 muteauction.slots.6
+    - 7 muteauction.slots.7
+    - 8 muteauction.slots.8
+    - 9 muteauction.slots.9
+    - 10 muteauction.slots.10
+    - 11 muteauction.slots.11
+    - 12 muteauction.slots.12
+    - 13 muteauction.slots.13
+    - 14 muteauction.slots.14
+    - 15 muteauction.slots.15
+    - 10 muteauction.rent.premium
+  bonus:
+    - 1 muteauction.rent.1
+    - 3 muteauction.rent.3
+    - 5 muteauction.rent.5
+    - 10 muteauction.rent.10
+    - 20 muteauction.rent.20
+
+prices:
+  min: 10
+  max: 10kk
+  min-by-tag: {}
+  max-by-tag:
+    dirt: 100
+    '*_sword': 40kk
+
+market:
+  enabled: true
+  min-samples: 5
+  too-cheap: 0.3
+  too-expensive: 4.0
+  suspicious: 3.0
+  confirm-time: 30s
+  items:
+    shulker_box:
+      suspicious-price: 5kk
+    '*_shulker_box':
+      suspicious-price: 5kk
+    experience_bottle:
+      suspicious-price: 200k
+      too-expensive: 6.0
+
+blacklist: []
+
+cache:
+  ttl: 5s
+  max-size: 512
+  max-players: 1000
+
+resource-pack:
+  enabled: true
+  file: resourcepack.zip
+  url: ''
+  host: ''
+  bind: 0.0.0.0
+  port: 8164
+  required: false
+  send-on-join: true
+  delay: 20
+  prompt: '&fДля аукциона нужен ресурспак &#FF3B3BMuteStudio'
+
+visuals:
+  inventory-full:
+    material: red_dye
+    name: '&cВаш инвентарь полон!'
+    duration: 25
+  not-owner:
+    material: red_dye
+    name: '&cВы не владелец этого товара'
+    duration: 25
+  moved-to-vault:
+    material: yellow_dye
+    name: '&eПредмет перемещен в хранилище!'
+    duration: 25
+  no-money:
+    material: red_dye
+    name: '&cУ Вас не хватает монет!'
+    duration: 25
